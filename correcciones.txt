@@ -1,0 +1,39 @@
+Corrección 1
+
+Error original: En el avance 2, el proyecto no incluía el uso de operadores aritméticos, que era lo solicitado. La entrega contenía únicamente el contexto y el pseudocódigo en el README.
+
+Cambio realizado: Se incorporaron operadores aritméticos en distintas funciones del programa: multiplicación (*) para calcular el subtotal de cada producto; multiplicación y división entera (//) para calcular el descuento; resta (-) para obtener el total después del descuento; suma (+) para acumular el total del pedido y el total de las ventas; y división (/) para calcular el promedio por pedido.
+
+Líneas de código donde se ve la corrección:
+
+	125 a 132  calcula_subtotal
+	135 a 145  calcula_descuento
+	148 a 165  calcula_ventas (suma en la línea 158 y promedio en la línea 161)
+	414        acumulación del total en toma_pedido
+	460        total = subtotal - descuento, en realiza_pedido
+
+
+Corrección 2
+
+Error original: El README no incluía un algoritmo formal en pseudocódigo, a partir del cual se desarrolla el código del programa.
+
+Cambio realizado: Se agregó al README la sección "Pseudocódigo", que describe paso a paso cada función del programa y el programa principal, en el mismo orden en que aparecen en el código.
+
+Líneas de código donde se ve la corrección:
+
+	README.md, líneas 32 a 238
+
+
+Corrección 3
+
+Error original: El proyecto no utilizaba matrices. El menú estaba guardado en dos listas paralelas, NOMBRES_PRODUCTOS y PRECIOS_PRODUCTOS, que debían mantenerse alineadas manualmente.
+
+Cambio realizado: Se implementaron tres matrices en las que cada renglón es un registro completo: el menú, con renglones [nombre, precio, categoría] cargados desde menu.txt; el pedido, con renglones [nombre, cantidad, subtotal]; y el historial, con renglones [fecha, nombre, detalle, total] leídos desde pedidos.txt. Para acceder a las columnas se definieron constantes (COL_PRECIO, PED_CANTIDAD, HIS_TOTAL, etc.) en lugar de usar números sueltos.
+
+Líneas de código donde se ve la corrección:
+
+	21 a 35    constantes de las columnas de las tres matrices
+	202 a 217  carga_menu (construye la matriz del menú)
+	220 a 238  lee_pedidos (construye la matriz del historial)
+	281 a 298  muestra_menu (recorre la matriz del menú)
+	390 a 424  toma_pedido (construye la matriz del pedido)
