@@ -6,6 +6,29 @@ Pedir en una taquería es algo que todos hemos hecho, se revisa el menú, se eli
 
 Este programa es un sistema de pedidos para una taquería, hecho en Python 3 y que corre en la terminal. Carga los productos desde un archivo de texto, muestra un menú principal con varias opciones (ver el menú completo o por categoría, hacer un pedido, recibir una recomendación random, consultar historial y ver las ventas totales), valida todo lo que el usuario escribe, aplica un descuento en compras grandes y guarda cada pedido en un archivo con su fecha y hora.
 
+## Instrucciones
+Descarga la carpeta del proyecto, ábrela en la terminal y escribe:
+
+```
+python3 taqueria.py
+```
+
+Importante que `taqueria.py` y `menu.txt` estén en la misma carpeta. El archivo `pedidos.txt` aparece solo cuando se guarda el primer pedido.
+
+Al correr sale un menú con estas opciones:
+
+| Opción | Qué hace |
+| ------ | -------- |
+| 1. Ver menú completo | Muestra todos los productos con su precio. |
+| 2. Ver menú por categoría | Te deja elegir tacos, bebidas, etc. y ver solo esos. |
+| 3. Hacer un pedido | Te pide tu nombre, agregas lo que quieras y al final te da tu ticket. |
+| 4. Recomendación sorpresa | Te recomienda un producto al azar. |
+| 5. Historial de pedidos | Muestra los pedidos que ya se guardaron. |
+| 6. Ventas totales | Cuántos pedidos van, cuánto se ha vendido y el promedio. |
+| 7. Salir | Cierra el programa. |
+
+Dos cosas que tienes que saber: si tu compra llega a $150 se te descuenta el 10%, y cada pedido se guarda solo, con su fecha y hora.
+
 ## Pseudocódigo
 
 ```
