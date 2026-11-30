@@ -1,0 +1,13 @@
+Taco de pastor,15,Tacos
+Taco de bistec,18,Tacos
+Taco de suadero,16,Tacos
+Taco de chorizo,17,Tacos
+Gringa,35,Especiales
+Quesadilla,20,Especiales
+Volcan,25,Especiales
+Torta de pastor,45,Especiales
+Refresco,20,Bebidas
+Agua fresca,25,Bebidas
+Horchata,22,Bebidas
+Flan,30,Postres
+Churros,28,Postres
