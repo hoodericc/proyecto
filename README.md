@@ -4,7 +4,7 @@ Github para mi proyecto de Fundamentos de la Programación (Grupo 601)
 ## Contexto
 Pedir en una taquería es algo que todos hemos hecho, se revisa el menú, se eligen los tacos y las bebidas, se dice cuántos se quieren de cada uno y al final se paga el total. Cuando el negocio crece, también hace falta llevar un registro de lo que se vende.
 
-Este programa es un sistema de pedidos para una taquería, hecho en Python 3 y que corre en la terminal. Carga los prodcutos desde un archivo de texto, muestra un menú principal con varias opciones (ver el menú completo o por categoría, hacer un pedido, recibir una recomendación random, consultar historial y ver las ventas totales), valida todo lo que el usuario escribe, aplica un descuento en compras grandes y guarda cada pedido en un archivo con su fecha y hora.
+Este programa es un sistema de pedidos para una taquería, hecho en Python 3 y que corre en la terminal. Carga los productos desde un archivo de texto, muestra un menú principal con varias opciones (ver el menú completo o por categoría, hacer un pedido, recibir una recomendación random, consultar historial y ver las ventas totales), valida todo lo que el usuario escribe, aplica un descuento en compras grandes y guarda cada pedido en un archivo con su fecha y hora.
 
 ## Pseudocódigo
 
