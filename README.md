@@ -236,3 +236,14 @@ PROGRAMA PRINCIPAL:
         Mostrar "No se encontro el archivo menu.txt"
 FIN
 ```
+## Referencias
+
+Python Software Foundation. (s. f.-a). *Built-in Types*. Documentación de Python. https://docs.python.org/es/3/library/stdtypes.html
+
+Python Software Foundation. (s. f.-b). *datetime — Tipos básicos de fecha y hora*. Documentación de Python. https://docs.python.org/es/3/library/datetime.html
+
+Python Software Foundation. (s. f.-c). *os — Interfaces misceláneas del sistema operativo*. Documentación de Python. https://docs.python.org/es/3/library/os.html
+
+Python Software Foundation. (s. f.-d). *os.path — Manipulaciones comunes de nombre de ruta*. Documentación de Python. https://docs.python.org/es/3/library/os.path.html
+
+Python Software Foundation. (s. f.-e). *random — Generar números pseudoaleatorios*. Documentación de Python. https://docs.python.org/es/3/library/random.html
