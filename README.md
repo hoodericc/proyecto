@@ -247,3 +247,11 @@ Python Software Foundation. (s. f.-c). *os — Interfaces misceláneas del siste
 Python Software Foundation. (s. f.-d). *os.path — Manipulaciones comunes de nombre de ruta*. Documentación de Python. https://docs.python.org/es/3/library/os.path.html
 
 Python Software Foundation. (s. f.-e). *random — Generar números pseudoaleatorios*. Documentación de Python. https://docs.python.org/es/3/library/random.html
+
+## Métodos de cadenas utilizados
+
+**isdigit().** Revisa que todos los caracteres sean dígitos y que haya por lo menos uno, y regresa `True` o `False` (Python Software Foundation, s. f.-a). Lo uso en `valida_opcion` y `valida_cantidad` porque `input()` siempre da texto, y convertir algo como "hola" con `int()` hace que el programa se caiga. Por eso primero reviso con `isdigit()` y solo si da `True` lo convierto. Como el `0` cuenta como dígito, en la cantidad también reviso que sea mayor a 0.
+
+**isalpha().** Funciona igual que isdigit, pero con letras (Python Software Foundation, s. f.-a). Lo uso en `valida_nombre`. Como el espacio no es una letra, primero lo quito con `.replace(" ", "")`, para que "Juan Perez" sí pase. Si el nombre está vacío o tiene números, da `False` y el programa lo vuelve a pedir.
+
+**ljust() y rjust().** Rellenan con espacios hasta un ancho fijo: `ljust` pega el texto a la izquierda y `rjust` a la derecha (Python Software Foundation, s. f.-a). En `formatea_linea` uso `ljust(22)` para el nombre del producto y `rjust(6)` para el precio, así los precios quedan alineados en el menú y en el ticket. También uso `rjust(2)` en el número de cada producto, para que el 9 quede alineado con el 10, y `ljust(20)` en los nombres del historial.
