@@ -33,57 +33,206 @@ Dos cosas que tienes que saber: si tu compra llega a $150 se te descuenta el 10%
 
 ```
 INICIO
-Definir constantes del menu:
--NOMBRES_PRODUCTOS: lista con el nomber de cada producto
--PRECIOS_PRODUCTOS: lista con el precio de cada producto
+Importar bibliotecas: os, random, datetime
 
-Funcion valida_opcion(opcion, total_productos):
-  if opcion es un numero:
-    if el numero esta entre el 1 y el total de productos:
-      return true
-  return false
+Definir constantes:
+- rutas de los archivos menu.txt y pedidos.txt
+- columnas de las matrices del menu, del pedido y del historial
+- anchos de pantalla, descuento minimo y porcentaje de descuento
+
+Funcion valida_opcion(opcion, total_opciones):
+    SI opcion es un numero:
+        SI el numero esta entre 1 y total_opciones:
+            Return verdadero
+    Return falso
 
 Funcion valida_cantidad(cantidad):
-  If cantidad es un numero:
-    If cantidad > 0:
-      return true
-  return false
+    SI cantidad es un numero:
+        SI cantidad > 0:
+            Return verdadero
+    Return falso
+
+Funcion valida_nombre(nombre):
+    Quitar los espacios del nombre
+    Return verdadero si lo que queda son solo letras
+
+Funcion limpia_nombre(nombre):
+    Quitar espacios sobrantes y poner mayuscula inicial a cada palabra
+    Return nombre limpio
+
+Funcion formatea_linea(texto, valor):
+    Alinear el texto a la izquierda y el precio a la derecha
+    Return linea
 
 Funcion calcula_subtotal(precio, cantidad):
-  return precio * cantidad
+    Return precio * cantidad
 
-Funcion muestra_menu(nombres, precios):
-  for cada producto de la lista:
-    mostrar su numero, nombre y precio
+Funcion calcula_descuento(subtotal):
+    SI subtotal >= DESCUENTO_MINIMO:
+        Return subtotal * PORCENTAJE_DESCUENTO // 100
+    Return 0
 
-Funcion muestra_resumen(pedido, total):
-  for cada producto del pedido:
-    Mostrar el producto
-  Mostrar el total a pagar
+Funcion calcula_ventas(pedidos):
+    total_ventas = 0
+    PARA cada pedido de la matriz:
+        total_ventas = total_ventas + total del pedido
+    SI hay pedidos:
+        promedio = total_ventas / cantidad de pedidos
+    SINO:
+        promedio = 0
+    Return total_ventas, promedio
 
-Funcion toma_pedido(nombres, precios):
-  Pedido = lista vacia
-  total = 0
-  seguir = "s"
-  while seguir sea "s":
-    mostrar el menu
-    pedir opcion al usuario
-    if la opcion es valida:
-      pedir cantidad al usuario
-      if la cantidad es valida:
-        subtotal = calcula_subtotal(precio, cantidad)
-        total = total + subtotal
-        agregar el producto al pedido
-      elif:
-        mostrar "cantidad invalida"
-    elif:
-      mostrar "opcion invalida"
-    preguntar si desea agregar otro producto
-  return pedido, total
+Funcion obtiene_categorias(menu):
+    categorias = lista vacia
+    PARA cada renglon del menu:
+        SI su categoria no esta en categorias:
+            Agregarla a categorias
+    Return categorias
+
+Funcion obtiene_fecha():
+    Return fecha y hora actuales como texto
+
+Funcion carga_menu():
+    menu = matriz vacia
+    Abrir menu.txt en modo lectura
+    PARA cada linea del archivo:
+        Separar la linea por comas
+        SI tiene 3 partes y el precio es un numero:
+            Agregar el renglon (nombre, precio, categoria) a menu
+    Cerrar el archivo
+    Return menu
+
+Funcion lee_pedidos():
+    pedidos = matriz vacia
+    SI existe pedidos.txt:
+        Abrir pedidos.txt en modo lectura
+        PARA cada linea del archivo:
+            Separar la linea por "|"
+            SI tiene 4 partes y el total es un numero:
+                Agregar el renglon (fecha, nombre, detalle, total)
+        Cerrar el archivo
+    Return pedidos
+
+Funcion guarda_pedido(fecha, nombre, pedido, total):
+    Armar el detalle uniendo "cantidad x producto" de cada renglon
+    Abrir pedidos.txt en modo agregar
+    Escribir una linea: fecha|nombre|detalle|total
+    Cerrar el archivo
+
+Funcion muestra_menu_principal():
+    Mostrar las 7 opciones del programa
+
+Funcion muestra_menu(menu, categoria):
+    PARA cada renglon del menu:
+        SI no hay categoria o el renglon es de esa categoria:
+            Mostrar numero, nombre, precio y categoria
+
+Funcion muestra_resumen(nombre, fecha, pedido, subtotal, descuento, total):
+    Mostrar cliente y fecha
+    PARA cada renglon del pedido:
+        Mostrar cantidad, producto y subtotal
+    SI hubo descuento:
+        Mostrar subtotal y descuento
+    Mostrar total
+
+Funcion muestra_historial():
+    pedidos = lee_pedidos()
+    SI no hay pedidos:
+        Mostrar "Aun no hay pedidos guardados"
+    SINO:
+        PARA cada pedido:
+            Mostrar fecha, nombre, total y detalle
+
+Funcion muestra_ventas():
+    pedidos = lee_pedidos()
+    SI no hay pedidos:
+        Mostrar "Aun no hay pedidos guardados"
+    SINO:
+        total_ventas, promedio = calcula_ventas(pedidos)
+        Mostrar cantidad de pedidos, total vendido y promedio
+
+Funcion muestra_sorpresa(menu):
+    producto = elegir un renglon al azar del menu
+    Mostrar el producto recomendado
+
+Funcion pide_nombre():
+    Pedir nombre al usuario
+    MIENTRAS el nombre no sea valido:
+        Mostrar "Nombre invalido"
+        Pedir nombre al usuario
+    Return nombre limpio
+
+Funcion toma_pedido(menu):
+    pedido = matriz vacia
+    total = 0
+    seguir = "s"
+    MIENTRAS seguir sea "s":
+        Mostrar el menu
+        Pedir opcion al usuario
+        SI la opcion es valida:
+            Pedir cantidad al usuario
+            SI la cantidad es valida:
+                subtotal = calcula_subtotal(precio, cantidad)
+                total = total + subtotal
+                Agregar el renglon (producto, cantidad, subtotal) al pedido
+            SINO:
+                Mostrar "Cantidad invalida"
+        SINO:
+            Mostrar "Opcion invalida"
+        Preguntar si desea agregar otro producto
+    Return pedido, total
+
+Funcion muestra_por_categoria(menu):
+    categorias = obtiene_categorias(menu)
+    Mostrar las categorias numeradas
+    Pedir opcion al usuario
+    SI la opcion es valida:
+        muestra_menu(menu, categoria elegida)
+    SINO:
+        Mostrar "Opcion invalida"
+
+Funcion realiza_pedido(menu):
+    nombre = pide_nombre()
+    pedido, subtotal = toma_pedido(menu)
+    SI el pedido tiene productos:
+        fecha = obtiene_fecha()
+        descuento = calcula_descuento(subtotal)
+        total = subtotal - descuento
+        muestra_resumen(nombre, fecha, pedido, subtotal, descuento, total)
+        guarda_pedido(fecha, nombre, pedido, total)
+    SINO:
+        Mostrar "No agregaste ningun producto"
+
+Funcion ejecuta_programa(menu):
+    opcion = ""
+    MIENTRAS opcion no sea "7":
+        muestra_menu_principal()
+        Pedir opcion al usuario
+        SI opcion es "1":
+            muestra_menu(menu)
+        SINO SI opcion es "2":
+            muestra_por_categoria(menu)
+        SINO SI opcion es "3":
+            realiza_pedido(menu)
+        SINO SI opcion es "4":
+            muestra_sorpresa(menu)
+        SINO SI opcion es "5":
+            muestra_historial()
+        SINO SI opcion es "6":
+            muestra_ventas()
+        SINO SI opcion es "7":
+            Mostrar mensaje de despedida
+        SINO:
+            Mostrar "Opcion invalida"
 
 PROGRAMA PRINCIPAL:
-  pedido, total = toma_pedido(NOMBRES_PRODUCTOS, PRECIOS_PRODUCTOS)
-  muestra_resumen(pedido, total)
-  Mostrar mensaje de despedida (¡Provecho!, Gracias por su pedido, etc.)
+    SI existe menu.txt:
+        menu = carga_menu()
+        SI menu tiene productos:
+            ejecuta_programa(menu)
+        SINO:
+            Mostrar "El archivo menu.txt esta vacio o con formato incorrecto"
+    SINO:
+        Mostrar "No se encontro el archivo menu.txt"
 FIN
 ```
